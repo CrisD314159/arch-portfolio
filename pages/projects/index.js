@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useRouter } from 'next/router';
 import content from '../../data/content.json';
 import ProjectCard from '../../components/molecules/ProjectCard';
 
@@ -12,6 +13,21 @@ const containerVariants = {
 };
 
 export default function ProjectsPage() {
+  const router = useRouter();
+
+  // Detect scroll up to return to home page
+  useEffect(() => {
+    const handleWheel = (e) => {
+      if (e.deltaY < 0) {
+        router.push('/');
+      }
+    };
+    window.addEventListener('wheel', handleWheel, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', handleWheel);
+    };
+  }, [router]);
+
   return (
     <AnimatePresence>
       <motion.main
