@@ -1,57 +1,40 @@
-import React, { useEffect } from 'react';
-import Image from 'next/image';
-import { useRouter } from 'next/router';
-import { motion } from 'framer-motion';
-import content from '../data/content.json';
-// Topography background component from shadcn/react-bits
-// Import custom placeholder Topography component (animación de fondo)
-import Topography from '../components/Topography';
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import content from "../data/content.json";
+import Topography from "../components/Topography";
 
 export default function Home() {
-  const router = useRouter();
-
-  // When user scrolls (wheel or touch), navigate to projects page with animation
-  useEffect(() => {
-    const handleScroll = () => {
-      router.push('/projects');
-    };
-    window.addEventListener('wheel', handleScroll, { passive: true });
-    window.addEventListener('touchstart', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('wheel', handleScroll);
-      window.removeEventListener('touchstart', handleScroll);
-    };
-  }, [router]);
-
   return (
     <motion.main
-      className="relative flex flex-col items-center justify-center min-h-screen px-4 overflow-hidden"
+      className="home-viewport relative flex h-[calc(100svh-4rem)] min-h-[calc(100svh-4rem)] max-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden px-4 py-3 sm:px-6 sm:py-5 lg:px-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      {/* Background animation */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* Topography background */}
+      <div className="pointer-events-none absolute inset-0 opacity-50 blur-[3px]">
         <Topography
-          color="#6b5837"
-          lineCount={34}
+          color="#b89138"
+          lineCount={12}
           lineWidth={1.2}
-          elevation={0.5}
+          elevation={1}
           foreground={0.2}
-          tilt={32}
-          speed={0.45}
+          tilt={90}
+          speed={0.12}
           direction="right"
-          glow={0.6}
-          depthOfField={0.4}
+          glow={0.3}
+          depthOfField={0}
           fog={0.35}
-          hoverEffect="lift"
+          hoverEffect="trace"
           clickEffect="pulse"
-          majorLines={false}
-          scale={1.8}
-          detail={0.15}
+          majorLines
+          scale={0.7}
+          detail={0.35}
           morph={0.2}
           brightness={1}
-          markers="none"
+          markers="plus"
           glitch={0}
           opacity={1}
           mouseInteraction
@@ -64,29 +47,47 @@ export default function Home() {
         />
       </div>
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center max-w-5xl w-full">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-3 sm:gap-5 md:grid-cols-2 md:gap-8 lg:gap-12">
         {/* Text on left */}
-        <div className="md:w-1/2 text-center md:text-left md:pr-8">
-          <h1 className="text-4xl font-bold text-gold mb-4">{content.profile.name}</h1>
-          <h2 className="text-2xl text-gray-300 mb-4">{content.profile.title}</h2>
-          <p className="text-lg text-white mb-6 whitespace-pre-line">{content.profile.bio}</p>
-          <h3 className="text-xl font-semibold text-gold mb-2">Educación</h3>
-          <ul className="text-gray-200 list-disc list-inside mb-8">
+        <div className="order-2 min-w-0 p-2 text-center sm:p-4 md:order-1 md:p-6 md:text-left lg:p-8 ">
+          <p className="mb-1 text-[0.55rem] font-semibold uppercase tracking-[0.25em] text-[#c7a75a] sm:mb-2 sm:text-xs sm:tracking-[0.34em]">
+            Arquitectura · Diseño · Construcción
+          </p>
+          <h1 className="mb-2 text-3xl font-extrabold leading-[1.05] tracking-[-0.045em] text-white sm:mb-3 sm:text-4xl lg:text-5xl [@media(max-height:700px)]:text-2xl sm:[@media(max-height:700px)]:text-3xl">
+            {content.profile.name}
+          </h1>
+          <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-[#d6bd83] sm:mb-4 sm:text-base sm:tracking-[0.22em]">
+            {content.profile.title}
+          </h2>
+          <p className="mb-4 whitespace-pre-line text-sm leading-relaxed text-white/80 sm:mb-5 sm:text-[clamp(0.75rem,1.15vw,0.95rem)] sm:leading-[1.55] [@media(max-height:700px)]:mb-2 [@media(max-height:700px)]:text-xs">
+            {content.profile.bio}
+          </p>
+          <h3 className="mb-2 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#d6bd83] sm:mb-2 sm:text-xs sm:tracking-[0.24em]">
+            Educación
+          </h3>
+          <ul className="mb-4 list-inside list-disc space-y-1.5 text-left text-xs leading-relaxed text-white/75 sm:mb-5 sm:space-y-1.5 sm:text-xs [@media(max-height:700px)]:mb-2 [@media(max-height:700px)]:text-[0.65rem]">
             {content.profile.education.map((ed, i) => (
               <li key={i}>{ed}</li>
             ))}
           </ul>
-          <p className="text-gray-400">(Desplaza la página o haz scroll para ver mis proyectos)</p>
+          <Link
+            href="/projects"
+            className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md bg-[#c7a75a] px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-[#101010] shadow-[0_8px_28px_rgba(199,167,90,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e0c47d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0c47d] sm:min-h-11 sm:px-5 sm:text-xs"
+          >
+            Ver proyectos <span aria-hidden="true">↗</span>
+          </Link>
         </div>
         {/* Photo on right with blurred edges */}
-        <div className="md:w-1/2 mt-8 md:mt-0 flex justify-center">
+        <div className="order-1 mx-auto w-full max-w-32 sm:max-w-50 md:order-2 md:max-w-none lg:max-w-[min(60vh,60rem)] [@media(max-height:700px)]:max-w-28 sm:[@media(max-height:700px)]:max-w-80 md:[@media(max-height:700px)]:max-w-[min(32vh,16rem)]">
           <Image
             src={content.profile.photo}
             alt={content.profile.name}
-            width={300}
-            height={300}
-            className="mx-auto mb-6"
-            style={{ filter: 'blur(6px)', transition: 'filter 0.3s' }}
+            width={640}
+            height={640}
+            priority
+            sizes="(min-width: 768px) 40vw, 80vw"
+            className="mx-auto aspect-square w-full rounded-full object-cover object-center mask-[radial-gradient(ellipse_at_center,black_56%,transparent_75%)]"
+            style={{ filter: "drop-shadow(0_0_35px_rgba(207,181,59,0.16))" }}
           />
         </div>
       </div>

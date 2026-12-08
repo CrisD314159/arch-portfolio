@@ -1,26 +1,37 @@
-import '../styles/globals.css';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useRouter } from 'next/router';
-import Head from 'next/head';
+import "../styles/globals.css";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useRouter } from "next/router";
+import Head from "next/head";
+import Navbar from "../components/Navbar";
 
 export default function MyApp({ Component, pageProps }) {
-  const { pathname, key } = useRouter();
+  const { asPath } = useRouter();
+  const shouldReduceMotion = useReducedMotion();
   return (
     <>
       <Head>
-        {/* Load Montserrat and Lato from Google Fonts */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Lato:wght@400;700&display=swap"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </Head>
-      <AnimatePresence exitBeforeEnter>
+      <Navbar />
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={key}
-          initial={{ opacity: 0, y: 20 }}
+          key={asPath.split("?")[0]}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.5 }}
+          exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.28,
+            ease: "easeInOut",
+          }}
         >
           <Component {...pageProps} />
         </motion.div>

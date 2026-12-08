@@ -15,6 +15,9 @@
       "address": "Armenia, Colombia"
     }
   },
+  "navbar":{
+    "icon": "/images/logoAB.png"
+  },
   "projects": [
     {
       "id": "terminal-multi-modal",
