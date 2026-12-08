@@ -25,6 +25,7 @@ export default function MyApp({ Component, pageProps }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={asPath.split("?")[0]}
+          className="pt-16"
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -8 }}

@@ -18,34 +18,45 @@
   "navbar":{
     "icon": "/images/logoAB.png"
   },
+  "technicalSkills": [
+  { "name": "AutoCAD", "logo": "https://dashboardicons.com/api/icons/external/simpleicons/autocad/brand.png", "color": "text-[#e85b55]" },
+  { "name": "Revit", "logo": "https://www.nti-group.com/globalassets/icons/product-icons/autodesk-icons/2023/autodesk-revit-lt-small-social-400.png", "color": "text-[#65a9d8]" },
+  { "name": "Photoshop", "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/500px-Adobe_Photoshop_CC_icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail", "color": "text-[#58a8ff]" },
+  { "name": "Lumion", "logo": "https://www.vectorworks.net/assets/images/resources/1552936458CnqnKt2YTT.png", "color": "text-[#91bd69]" },
+  { "name": "SketchUp", "logo": "https://www.sketchupaustralia.com.au/wp-content/uploads/SketchUp-Mark-1200pxl-RGB.png", "color": "text-[#91bd69]" }
+],
   "projects": [
     {
       "id": "terminal-multi-modal",
       "title": "Terminal Multi‑Modal",
       "location": "Sevilla, Valle del Cauca",
+      "colorTheme":"#d92534",
       "description": "Organizar el transporte del municipio de Sevilla alineado al plan de movilidad, concentrando flujos de transporte en un punto regulado para mejorar la distribución del transporte público y reducir la congestión urbana.",
-      "image": "https://source.unsplash.com/featured/800x600?transport"
+      "images": ["/images/tmodal/tmodal1.png", "/images/tmodal/tmodal2.png", "/images/tmodal/tmodal3.png", "/images/tmodal/tmodal4.png", "/images/tmodal/tmodal5.png", "/images/tmodal/tmodal6.png", "/images/tmodal/tmodal7.png"]
     },
     {
       "id": "salsodromo-arenal",
       "title": "Salsodromo Arenal – Centro Cultural Punto, Pique y Cultura",
       "location": "Cali, Valle del Cauca",
+      "colorTheme":"#49a7eb",
       "description": "Intervención y reciclaje de la antigua plaza de toros de Cali, revitalizándola como motor cultural que alberga arte, cohesión social y eventos, creando espacios innovadores y accesibles para la comunidad.",
-      "image": "https://source.unsplash.com/featured/800x600?cultural"
+      "images": ["/images/sarenal/sarenal1.png", "/images/sarenal/sarenal2.png", "/images/sarenal/sarenal3.png", "/images/sarenal/sarenal4.png", "/images/sarenal/sarenal5.png", "/images/sarenal/sarenal6.png", "/images/sarenal/sarenal7.png"]
     },
     {
       "id": "okama-raiz-viva",
       "title": "Okama Raíz Viva",
       "location": "Desafío Alacero",
+      "colorTheme":"#2dbd62",
       "description": "Centro de transmisión de saberes ancestrales que fortalece la identidad cultural mediante espacios de danza, canto y encuentro comunitario, además de un laboratorio de semillas para la sostenibilidad.",
-      "image": "https://source.unsplash.com/featured/800x600?culture"
+      "images":["/images/okviva/okviva1.png", "/images/okviva/okviva2.png", "/images/okviva/okviva3.png", "/images/okviva/okviva4.png", "/images/okviva/okviva5.png", "/images/okviva/okviva6.png", "/images/okviva/okviva7.png"]
     },
     {
       "id": "casa-zaguanes",
       "title": "Casa Zaguanes",
       "location": "",
+      "colorTheme":"#e8bf2a",
       "description": "Remodelación interior con propuestas de interiorismo y mobiliario a medida, usando metodología BIM para modelado 3D y documentación técnica, entregando planos de carpintería y detalles constructivos.",
-      "image": "https://source.unsplash.com/featured/800x600?interior"
+      "images": ["/images/zanguanes/zanguanes1.png", "/images/zanguanes/zanguanes2.png", "/images/zanguanes/zanguanes3.png", "/images/zanguanes/zanguanes4.png"]
     }
   ]
 }

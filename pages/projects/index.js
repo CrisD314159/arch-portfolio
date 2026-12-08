@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import content from "../../data/content.json";
 import ProjectCard from "../../components/molecules/ProjectCard";
 import Topography from "../../components/Topography";
+import Footer from "../../components/molecules/Footer";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -57,9 +58,6 @@ export default function ProjectsPage() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <header className="grid gap-6 border-b border-white/10 py-10 sm:py-14 md:grid-cols-[1fr_auto] md:items-end lg:py-16">
           <div>
-            <p className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#c7a75a] sm:text-xs">
-              Portafolio · Selección de obra
-            </p>
             <h1 className="text-5xl font-extrabold leading-none text-white sm:text-6xl lg:text-7xl">
               Proyectos
             </h1>
@@ -88,10 +86,7 @@ export default function ProjectsPage() {
           ))}
         </motion.section>
 
-        <footer className="mt-12 flex items-center justify-between border-t border-white/10 pt-5 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-white/40 sm:text-xs">
-          <span>Diseño · Territorio · Construcción</span>
-          <span>Armenia, Colombia</span>
-        </footer>
+        <Footer/>
       </div>
     </motion.main>
   );

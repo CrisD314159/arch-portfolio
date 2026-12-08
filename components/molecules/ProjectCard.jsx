@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 export const ProjectCard = ({ project, index = 0, featured = false }) => {
+  console.log(project)
   return (
     <motion.div
       variants={{
@@ -21,7 +22,7 @@ export const ProjectCard = ({ project, index = 0, featured = false }) => {
         }`}
       >
         <img
-          src={project.image}
+          src={project.images[0]}
           alt={project.title}
           onError={(event) => {
             event.currentTarget.style.display = "none";

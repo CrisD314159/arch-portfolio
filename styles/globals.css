@@ -21,10 +21,22 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-html:has(.home-viewport),
-body:has(.home-viewport) {
-  height: 100%;
-  overflow: hidden;
+@media (max-width: 767px) {
+  html:has(.home-viewport),
+  body:has(.home-viewport) {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  html:has(.home-viewport),
+  body:has(.home-viewport) {
+    height: 100%;
+    overflow: hidden;
+  }
 }
 
 ::selection {
