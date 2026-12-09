@@ -75,7 +75,7 @@ export default function Contact() {
               href={`mailto:${email}`}
               className="inline-flex min-h-11 items-center gap-3 bg-[#c7a75a] px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#101010] shadow-[0_8px_28px_rgba(199,167,90,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e0c47d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0c47d]"
             >
-              Escribir un correo <span aria-hidden="true">↗</span>
+              Escribir un correo 
             </a>
           </div>
 
@@ -88,7 +88,7 @@ export default function Contact() {
                 Correo electrónico
               </span>
               <span className="break-all text-base text-white/85 transition-colors group-hover:text-[#e0c47d] sm:text-lg">
-                {email} <span aria-hidden="true" className="ml-1 text-sm">↗</span>
+                {email} 
               </span>
             </a>
 
@@ -100,7 +100,7 @@ export default function Contact() {
                 Teléfono
               </span>
               <span className="text-base text-white/85 transition-colors group-hover:text-[#e0c47d] sm:text-lg">
-                {phone} <span aria-hidden="true" className="ml-1 text-sm">↗</span>
+                {phone} 
               </span>
             </a>
 
@@ -114,7 +114,7 @@ export default function Contact() {
                 Instagram
               </span>
               <span className="text-base text-white/85 transition-colors group-hover:text-[#e0c47d] sm:text-lg">
-                @andresbarragan0427 <span aria-hidden="true" className="ml-1 text-sm">↗</span>
+                @andresbarragan0427
               </span>
             </a>
 

@@ -47,7 +47,7 @@ export const ProjectCard = ({ project, index = 0, featured = false }) => {
         </p>
         <Link href={`/projects/${project.id}`} legacyBehavior>
           <a className="mt-auto inline-flex min-h-10 w-fit items-center gap-3 border-b border-[#c7a75a]/50 pb-1 text-xs font-bold uppercase tracking-[0.15em] text-[#e0c47d] transition-colors hover:border-[#e0c47d] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0c47d]">
-            Explorar proyecto <span aria-hidden="true">↗</span>
+            Explorar proyecto
           </a>
         </Link>
       </div>

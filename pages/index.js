@@ -94,13 +94,13 @@ export default function Home() {
               href="/projects"
               className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md bg-[#c7a75a] px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-[#101010] shadow-[0_8px_28px_rgba(199,167,90,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e0c47d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0c47d] sm:min-h-11 sm:px-5 sm:text-xs"
             >
-              Ver proyectos <span aria-hidden="true">↗</span>
+              Ver proyectos
             </Link>
             <Link
               href="/contact"
               className="inline-flex min-h-9 items-center justify-center gap-2 rounded-md bg-[#c7a75a] px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-[#101010] shadow-[0_8px_28px_rgba(199,167,90,0.22)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e0c47d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0c47d] sm:min-h-11 sm:px-5 sm:text-xs"
             >
-              Contacto <span aria-hidden="true">↗</span>
+              Contacto
             </Link>
           </div>
         </div>

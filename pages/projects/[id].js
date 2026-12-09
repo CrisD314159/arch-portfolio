@@ -317,7 +317,7 @@ export default function ProjectDetail() {
             className="inline-flex min-h-10 items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e0c47d] sm:col-span-2"
             style={{ color: projectAccent }}
           >
-            <span aria-hidden="true">↗</span> Todos los proyectos
+            Todos los proyectos
           </Link>
         </footer>
       </div>
